@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apri quando… · Ábrelo cuando…</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Gloock&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='8' width='26' height='18' rx='3' fill='%23ff6a55'/%3E%3Cpath d='M3 10l13 9 13-9' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+/* VOICE tender and quiet: a stack of letters left for someone you love
+   IDEA "open when" envelopes, each a different colour, with a polaroid and a handwritten note inside
+   PICTURE the cover polaroid, then seven envelopes that open with a flap and slide out a letter
+   COLOUR warm white ground, night-blue ink, envelope pastels, coral accent
+   TYPE Gloock titles, Caveat handwriting for letters, Outfit for labels
+   LAYOUT polaroid + title across the top, envelopes in a grid; phone stacks to one column */
+:root{color-scheme:light;--bg:#fbf8f4;--ink:#16213e;--soft:#5d6684;--coral:#ff6a55;--paper:#fffdf9}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding:clamp(24px,4vw,56px) max(4vw,16px)}
+.top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.pola{background:#fff;padding:12px 12px 44px;box-shadow:0 10px 30px rgba(22,33,62,.18);transform:rotate(-3deg);width:clamp(200px,28vw,300px);position:relative}
+.pola .ph{aspect-ratio:1/1}
+.pola .cap{position:absolute;left:0;right:0;bottom:10px;text-align:center;font:700 24px/1 Caveat,cursive;color:var(--ink)}
+h1{font:400 clamp(40px,7vw,72px)/1.02 Gloock,Georgia,serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.ded{font:500 clamp(20px,2.6vw,26px)/1.35 Caveat,cursive;color:var(--soft);margin:14px 0 0;max-width:36ch}
+.lang{display:inline-flex;margin-top:22px;border:1px solid rgba(22,33,62,.15);border-radius:999px;padding:4px;background:#fff}
+.lang button{font:600 15px Outfit,sans-serif;border:0;background:none;color:var(--ink);min-height:40px;min-width:56px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+button:focus-visible,.env:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(18px,3vw,30px);margin-top:clamp(36px,5vw,60px)}
+.env{position:relative;aspect-ratio:3/2;border:0;border-radius:10px;cursor:pointer;background:var(--c);box-shadow:0 8px 20px rgba(22,33,62,.12);padding:0;overflow:hidden;text-align:left;transition:transform .25s}
+.env:hover{transform:translateY(-4px) rotate(-.5deg)}
+.env .flap{position:absolute;inset:0 0 auto 0;height:58%;background:color-mix(in srgb,var(--c) 80%,#16213e);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .5s}
+.env .back{position:absolute;inset:0;background:linear-gradient(160deg,transparent 49.5%,rgba(255,255,255,.18) 50%) ,linear-gradient(20deg,transparent 49.5%,rgba(0,0,0,.05) 50%)}
+.env .seal{position:absolute;left:50%;top:52%;width:34px;height:34px;margin:-17px;border-radius:50%;background:var(--coral);display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.2);z-index:2;transition:opacity .3s}
+.env .seal svg{width:16px;height:16px}
+.env .lbl{position:absolute;left:16px;right:16px;bottom:12px;color:var(--ink);z-index:1}
+.env .k{display:block;font-size:13px;font-weight:600;opacity:.75}
+.env .t{display:block;font:700 clamp(24px,2.6vw,28px)/1.05 Caveat,cursive}
+.env.opening .flap{transform:rotateX(180deg)}
+.env.opening .seal{opacity:0}
+@media(min-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.env:last-child{grid-column:1/-1;aspect-ratio:auto;min-height:clamp(180px,20vw,230px)}}
+@media(min-width:820px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.foot{text-align:center;color:var(--soft);font:500 22px Caveat,cursive;margin-top:48px}
+.ph{width:100%;height:100%;object-fit:cover;display:block;background:linear-gradient(135deg,#ffe1d8,#d9e8ff)}
+.ph.miss{display:grid;place-items:center;color:var(--soft);font:600 14px Outfit,sans-serif;text-align:center;padding:8px}
+.ov{position:fixed;inset:0;background:rgba(16,22,44,.55);display:none;place-items:center;padding:16px;z-index:10}
+.ov.on{display:grid}
+.letter{background:var(--paper);width:min(760px,100%);max-height:calc(100svh - 32px);overflow:auto;border-radius:14px;box-shadow:0 30px 70px rgba(0,0,0,.35);padding:clamp(20px,4vw,40px);position:relative;border-top:10px solid var(--c);animation:up .45s ease-out}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+.letter h2{font:400 clamp(28px,4vw,38px)/1.1 Gloock,Georgia,serif;margin:0 44px 18px 0}
+.letter h2 small{display:block;font:600 13px Outfit,sans-serif;color:var(--soft);margin-bottom:4px}
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 auto 20px;max-width:520px}
+.pics .pola{width:100%;transform:rotate(-2deg);padding:8px 8px 22px}
+.pics .pola:nth-child(2){transform:rotate(2.5deg)}
+.pics .pola .ph{aspect-ratio:1/1}
+.msg{font:500 clamp(21px,2.4vw,25px)/1.45 Caveat,cursive;white-space:pre-line;margin:0}
+.sign{font:700 26px Caveat,cursive;text-align:right;margin:14px 0 0;color:var(--coral)}
+.clock{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;padding:14px 16px;border-radius:12px;background:color-mix(in srgb,var(--c) 22%,#fff)}
+.clock div{display:flex;flex-direction:column}
+.clock b{font:400 28px/1 Gloock,serif;font-variant-numeric:tabular-nums}
+.clock span{font-size:13px;color:var(--soft)}
+.go{display:inline-flex;align-items:center;min-height:44px;margin-top:18px;padding:0 18px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(22,33,62,.08);font-size:22px;cursor:pointer;color:var(--ink)}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:24px;flex-wrap:wrap}
+.nav button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(22,33,62,.18);background:#fff;font:600 15px Outfit,sans-serif;color:var(--ink);cursor:pointer}
+@media(max-width:640px){.top{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.ded{margin-inline:auto}.pola{width:min(240px,70vw)}}
+@media(prefers-reduced-motion:reduce){.env,.env .flap,.letter{transition:none;animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <figure class="pola" style="margin:0"><img class="ph" id="cover" alt=""><figcaption class="cap" id="capname"></figcaption></figure>
+    <div>
+      <h1 id="title"></h1>
+      <p class="ded" id="ded"></p>
+      <div class="lang" role="group" aria-label="Lingua / Idioma">
+        <button id="b-it" type="button" aria-pressed="true">Italiano</button>
+        <button id="b-es" type="button" aria-pressed="false">Español</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="grid" id="grid"></main>
+  <p class="foot" id="foot"></p>
+</div>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="lt">
+  <article class="letter" id="letter">
+    <button class="x" id="x" type="button" aria-label="Chiudi / Cerrar">×</button>
+    <h2 id="lt"></h2>
+    <div class="pics" id="pics"></div>
+    <p class="msg" id="lm"></p>
+    <p class="sign" id="ls"></p>
+    <div id="extra"></div>
+    <div class="nav"><button type="button" id="prev"></button><button type="button" id="next"></button></div>
+  </article>
+</div>
+
+<script src="mensajes.js"></script>
+<script>
+{
+const A=window.ALBUM;
+const $=id=>document.getElementById(id);
+const UI={
+  it:{k:"Apri quando…",open:"Apri",prev:"← Precedente",next:"Successiva →",foot:"Con amore, ",sd:"Santo Domingo",mil:"Milano",cover:"noi"},
+  es:{k:"Ábrelo cuando…",open:"Abrir",prev:"← Anterior",next:"Siguiente →",foot:"Con amor, ",sd:"Santo Domingo",mil:"Milán",cover:"nosotros"}
+};
+let L='it',cur=-1,timer=null;
+try{L=localStorage.getItem('apri-lang')||'it'}catch(e){}
+
+const photo=(src,el)=>{
+  el.src=src;
+  el.onerror=()=>{const d=document.createElement('div');d.className='ph miss';d.textContent=src.split('/').pop();el.replaceWith(d)};
+};
+const heart='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 5 6.4 5c2.1 0 3.5 1.2 4.3 2.4h2.6C14.1 6.2 15.5 5 17.6 5 21 5 23.1 8.4 21.6 11.8 19.5 16.4 12 21 12 21z" fill="#fff"/></svg>';
+
+const renderGrid=()=>{
+  const g=$('grid');g.innerHTML='';
+  A.sobres.forEach((s,i)=>{
+    const b=document.createElement('button');
+    b.className='env';b.type='button';b.style.setProperty('--c',s.color);
+    b.innerHTML=`<span class="back"></span><span class="flap"></span><span class="seal">${heart}</span><span class="lbl"><span class="k"></span><span class="t"></span></span>`;
+    b.querySelector('.k').textContent=UI[L].k;
+    b.querySelector('.t').textContent=s.titulo[L];
+    b.setAttribute('aria-label',UI[L].k+' '+s.titulo[L]);
+    b.addEventListener('click',()=>{b.classList.add('opening');setTimeout(()=>{openLetter(i);b.classList.remove('opening')},matchMedia('(prefers-reduced-motion: reduce)').matches?0:450)});
+    g.appendChild(b);
+  });
+};
+
+const tz=(z)=>new Intl.DateTimeFormat(L==='it'?'it-IT':'es-DO',{timeZone:z,hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date());
+
+const openLetter=i=>{
+  cur=i;const s=A.sobres[i],u=UI[L];
+  $('letter').style.setProperty('--c',s.color);
+  $('lt').innerHTML='';const sm=document.createElement('small');sm.textContent=u.k;$('lt').append(sm,document.createTextNode(s.titulo[L]));
+  const p=$('pics');p.innerHTML='';
+  (s.fotos||[]).forEach(f=>{const fig=document.createElement('figure');fig.className='pola';fig.style.margin='0';const im=document.createElement('img');im.className='ph';im.alt='';photo(f,im);fig.appendChild(im);p.appendChild(fig)});
+  p.style.display=(s.fotos||[]).length?'grid':'none';
+  if((s.fotos||[]).length===1)p.style.gridTemplateColumns='minmax(0,1fr)';else p.style.gridTemplateColumns='';
+  $('lm').textContent=s.mensaje[L];
+  $('ls').textContent='— '+A.firma;
+  const ex=$('extra');ex.innerHTML='';clearInterval(timer);
+  if(s.reloj){
+    ex.innerHTML='<div class="clock"><div><b id="cSd"></b><span></span></div><div><b id="cMi"></b><span></span></div></div>';
+    const sp=ex.querySelectorAll('span');sp[0].textContent=u.sd;sp[1].textContent=u.mil;
+    const t=()=>{$('cSd').textContent=tz('America/Santo_Domingo');$('cMi').textContent=tz('Europe/Rome')};t();timer=setInterval(t,15000);
+  }
+  if(s.enlace){const a=document.createElement('a');a.className='go';a.href=s.enlace;a.target='_blank';a.rel='noopener';a.textContent=s.textoEnlace?s.textoEnlace[L]:s.enlace;ex.appendChild(a)}
+  $('prev').textContent=u.prev;$('next').textContent=u.next;
+  $('prev').style.visibility=i>0?'visible':'hidden';
+  $('next').style.visibility=i<A.sobres.length-1?'visible':'hidden';
+  $('ov').classList.add('on');$('letter').scrollTop=0;
+  $('x').focus();
+};
+const close=()=>{$('ov').classList.remove('on');clearInterval(timer);const b=$('grid').children[cur];if(b)b.focus();cur=-1};
+
+const render=()=>{
+  document.documentElement.lang=L;
+  $('title').textContent=A.titulo[L];
+  $('ded').textContent=A.dedicatoria[L];
+  $('foot').textContent=UI[L].foot+A.firma;
+  $('capname').textContent=UI[L].cover;
+  $('b-it').setAttribute('aria-pressed',L==='it');$('b-es').setAttribute('aria-pressed',L==='es');
+  renderGrid();
+  if(cur>=0)openLetter(cur);
+};
+const setL=l=>{L=l;try{localStorage.setItem('apri-lang',l)}catch(e){}render()};
+$('b-it').addEventListener('click',()=>setL('it'));
+$('b-es').addEventListener('click',()=>setL('es'));
+$('x').addEventListener('click',close);
+$('ov').addEventListener('click',e=>{if(e.target===$('ov'))close()});
+$('prev').addEventListener('click',()=>{if(cur>0)openLetter(cur-1)});
+$('next').addEventListener('click',()=>{if(cur<A.sobres.length-1)openLetter(cur+1)});
+document.addEventListener('keydown',e=>{if(cur<0)return;if(e.key==='Escape')close();if(e.key==='ArrowRight'&&cur<A.sobres.length-1)openLetter(cur+1);if(e.key==='ArrowLeft'&&cur>0)openLetter(cur-1)});
+photo(A.portada,$('cover'));
+render();
+}
+</script>
+</body>
+</html>
